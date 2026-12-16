@@ -1,0 +1,93 @@
+/* mdview: the look of every document. Save this file and open windows update at once.
+   Your copy is ~/.config/mdview/style.css. Delete it to get the original back. */
+
+:root {
+  color-scheme: light dark;
+
+  /* The settings you are most likely to change */
+  --font: -apple-system, system-ui, sans-serif;      /* try: "New York", ui-serif, Georgia */
+  --heading-font: var(--font);
+  --code-font: ui-monospace, "SF Mono", Menlo, monospace;
+  --size: 18px;
+  --line-height: 1.65;
+  --width: 44rem;
+
+  --background: #fdfdfc;
+  --text: #24262a;
+  --muted: #686d76;
+  --accent: #1763b8;
+  --line: #dfe1e5;
+  --panel: #f3f4f5;
+
+  --code-keyword: #a0268c;
+  --code-string: #23703a;
+  --code-number: #9a4f00;
+  --code-title: #1a57a8;
+  --code-comment: #6d727b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1b1d20;
+    --text: #dcdee2;
+    --muted: #9a9fa8;
+    --accent: #7db5f5;
+    --line: #373a40;
+    --panel: #26292d;
+
+    --code-keyword: #e493d4;
+    --code-string: #93cf9f;
+    --code-number: #e6af72;
+    --code-title: #8fbdf7;
+    --code-comment: #959aa3;
+  }
+}
+
+/* Page */
+html { background: var(--background); font-size: var(--size); }
+body { margin: 0; color: var(--text); font-family: var(--font); line-height: var(--line-height); }
+main { max-width: var(--width); margin: 0 auto; padding: 3rem 2rem 6rem; overflow-wrap: break-word; }
+
+/* Text */
+p, ul, ol, pre, blockquote, .table-scroll, details { margin: 0 0 1.1em; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--heading-font); line-height: 1.25; margin: 2em 0 0.6em; text-wrap: balance; }
+main > :first-child, .front-matter + * { margin-top: 0; }
+h1 { font-size: 2rem; letter-spacing: -0.015em; }
+h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; }
+h4, h5, h6 { font-size: 1rem; }
+h6 { color: var(--muted); }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+img, video { max-width: 100%; height: auto; }
+blockquote { margin-left: 0; padding-left: 1.2em; border-left: 3px solid var(--line); color: var(--muted); }
+
+/* Lists */
+ul, ol { padding-left: 1.5em; }
+li { margin: 0.3em 0; }
+li > ul, li > ol { margin-bottom: 0; }
+.task-list-item { list-style: none; }
+.task-list-item-checkbox { margin: 0 0.5em 0 -1.4em; accent-color: var(--accent); pointer-events: none; }
+
+/* Code */
+code, pre, kbd { font-family: var(--code-font); font-size: 0.86em; }
+code { background: var(--panel); padding: 0.15em 0.35em; border-radius: 4px; }
+pre { background: var(--panel); padding: 1em 1.2em; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { background: none; padding: 0; font-size: inherit; }
+kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0.1em 0.4em; }
+
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-type { color: var(--code-keyword); }
+.hljs-string, .hljs-regexp, .hljs-addition { color: var(--code-string); }
+.hljs-number, .hljs-symbol, .hljs-variable, .hljs-deletion { color: var(--code-number); }
+.hljs-title, .hljs-section, .hljs-attr, .hljs-attribute, .hljs-name, .hljs-built_in { color: var(--code-title); }
+.hljs-comment, .hljs-quote, .hljs-meta { color: var(--code-comment); }
+
+/* Tables */
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 0.92em; }
+th, td { padding: 0.5em 1em 0.5em 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { border-bottom-width: 2px; }
+
+/* Footnotes and front matter */
+.footnotes, .front-matter { font-size: 0.88em; color: var(--muted); }
+.footnotes-sep { margin-top: 3em; }

@@ -1,0 +1,6 @@
+#!/bin/sh
+# mdview FILE...            open files in mdview
+# mdview --snapshot IN OUT  draw a file to a PNG without opening a window
+app="$HOME/Applications/mdview.app"
+[ "$1" = "--snapshot" ] && exec "$app/Contents/MacOS/mdview" "$@"
+exec open -a "$app" "$@"
