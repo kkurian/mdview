@@ -1,17 +1,20 @@
 # mdview
 
-**A Markdown viewer for Mac whose whole look is one CSS file.**
+**A read-only Markdown viewer for Mac whose whole look is one CSS file.**
 
-For people who read a lot of Markdown and want it to look exactly the way they like. It is read-only: it never changes your documents.
+For people who read a lot of Markdown and want every file to look exactly the way they like. If you want to write Markdown, use an editor: mdview never changes your documents.
 
-- Change `~/.config/mdview/style.css` and every open window updates when you save
-- Open documents update when their files change
-- Tables, task lists, footnotes, highlighted code, local images, light and dark mode
-- Works offline, and never runs scripts found in a document
+<img src="docs/screenshot.png" width="600" alt="An mdview window in dark mode, showing headings, links, a quotation, lists and a table">
+
+- **One stylesheet for everything.** Save it, and every open window updates.
+- **Live documents.** When a file changes on disk, its window updates.
+- **Draws what you'd expect.** Tables, task lists, footnotes, highlighted code, local images, light and dark mode.
+- **No scripts.** Scripts inside a document don't run.
+- **Works offline.** The only things it fetches are images and video that a document links to on the web.
 
 ## Install
 
-Needs macOS 13 or later and Xcode.
+You need macOS 13 or later and Xcode.
 
 ```sh
 ./build.sh --install
@@ -19,36 +22,55 @@ Needs macOS 13 or later and Xcode.
 
 This puts the app in `~/Applications` and the `mdview` command in `~/.local/bin`.
 
+To open every `.md` file in mdview, select one in Finder, press ⌘I, choose mdview under **Open with**, and click **Change All**.
+
 ## Use
 
 ```sh
 mdview notes.md
 ```
 
-You can also drop a file on an open window, or choose **Open With** in Finder.
+You can also double-click a file once mdview is your default, or drop one on an open window.
 
 | Keys | Action |
 |---|---|
-| ⌘, | Edit the stylesheet |
+| ⌘O | Open a file |
 | ⌘F, ⌘G, ⇧⌘G | Find, next, previous |
 | ⌘=, ⌘-, ⌘0 | Zoom in, zoom out, actual size |
+| ⌘, | Edit the stylesheet |
 
-## Customize
+## Make it yours
 
-Start with the settings at the top of the stylesheet: fonts, text size, line height, column width and colors. Everything below them is ordinary CSS, and you can change that too. To get the original back, delete your copy and open mdview again.
+Press ⌘, to open `~/.config/mdview/style.css`. The settings you're most likely to change are at the top:
 
-To change what the app does rather than how it looks:
+```css
+--font: "New York", ui-serif, Georgia;
+--size: 20px;
+--line-height: 1.7;
+--width: 40rem;
+```
 
-- `Resources/page.js` turns Markdown into the page
-- `Sources/mdview/Document.swift` has the window, find bar and zoom
-- `Sources/mdview/AppDelegate.swift` has the menus
+The rest is ordinary CSS, and you can change that too. To get the original back, delete the file and open mdview again.
 
-To check a change without opening a window:
+To change what the app does, start with one of these files, then run `./build.sh --install` again:
+
+| File | What it does |
+|---|---|
+| `Resources/page.js` | Turns Markdown into the page |
+| `Sources/mdview/MarkdownView.swift` | Draws the page, follows links, accepts dropped files |
+| `Sources/mdview/Document.swift` | The window, find bar and zoom |
+| `Sources/mdview/AppDelegate.swift` | The menus |
+
+To check a change without opening a window, draw a document to an image:
 
 ```sh
 mdview --snapshot example/example.md out.png --dark
 ```
 
+## Why
+
+IntelliJ's Markdown preview keeps custom CSS separately for each project. I wanted to set it once.
+
 ## License
 
-[MIT](LICENSE), by Kerry Ivan Kurian. Built on [markdown-it](https://github.com/markdown-it/markdown-it) and [highlight.js](https://highlightjs.org); their licenses are in `Resources/vendor/LICENSES.txt`.
+[MIT](LICENSE), by Kerry Ivan Kurian. Built on [markdown-it](https://github.com/markdown-it/markdown-it) and [highlight.js](https://highlightjs.org). The licenses of the bundled libraries are in `Resources/vendor/LICENSES.txt`.
