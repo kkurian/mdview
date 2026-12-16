@@ -49,6 +49,6 @@ To check a change without opening a window:
 mdview --snapshot example/example.md out.png --dark
 ```
 
-## Credits
+## License
 
-By Kerry Ivan Kurian. Built on [markdown-it](https://github.com/markdown-it/markdown-it) and [highlight.js](https://highlightjs.org); their licenses are in `Resources/vendor/LICENSES.txt`.
+[MIT](LICENSE), by Kerry Ivan Kurian. Built on [markdown-it](https://github.com/markdown-it/markdown-it) and [highlight.js](https://highlightjs.org); their licenses are in `Resources/vendor/LICENSES.txt`.
