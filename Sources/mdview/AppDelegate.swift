@@ -49,7 +49,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             item("Quit mdview", #selector(NSApplication.terminate(_:)), "q")])
         add("File", [
             item("Open…", #selector(NSDocumentController.openDocument(_:)), "o"), recentItem, .separator(),
-            item("Edit in Sublime Text", #selector(ViewerController.editFile(_:)), "e"), .separator(),
             item("Close", #selector(NSWindow.performClose(_:)), "w")])
         add("Edit", [
             item("Copy", #selector(NSText.copy(_:)), "c"),

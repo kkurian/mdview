@@ -25,14 +25,12 @@ final class MarkdownDocument: NSDocument {
 
 /// The document with a find bar above it, and the actions the menus call.
 final class ViewerController: NSViewController, NSSearchFieldDelegate {
-    private let file: URL
     private let page: MarkdownView
     private let search = NSSearchField()
     private let bar = NSStackView()
     private static let zoomKey = "zoom"
 
     init(file: URL) {
-        self.file = file
         page = MarkdownView(file: file)
         super.init(nibName: nil, bundle: nil)
         let zoom = UserDefaults.standard.double(forKey: Self.zoomKey)
@@ -90,7 +88,7 @@ final class ViewerController: NSViewController, NSSearchFieldDelegate {
         return true
     }
 
-    // MARK: Zoom and editing
+    // MARK: Zoom
 
     private func setZoom(_ zoom: CGFloat) {
         page.pageZoom = min(max(zoom, 0.5), 4)
@@ -99,10 +97,9 @@ final class ViewerController: NSViewController, NSSearchFieldDelegate {
     @objc func zoomIn(_ sender: Any?) { setZoom(page.pageZoom * 1.1) }
     @objc func zoomOut(_ sender: Any?) { setZoom(page.pageZoom / 1.1) }
     @objc func actualSize(_ sender: Any?) { setZoom(1) }
-    @objc func editFile(_ sender: Any?) { openInEditor(file) }
 }
 
-/// Opens a file in Sublime Text, or in TextEdit when Sublime isn't installed.
+/// Opens the stylesheet in Sublime Text, or in TextEdit when Sublime isn't installed.
 func openInEditor(_ url: URL) {
     let ids = ["com.sublimetext.4", "com.sublimetext.3", "com.apple.TextEdit"]
     guard let editor = ids.lazy.compactMap({ NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0) }).first else { return }

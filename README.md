@@ -2,7 +2,7 @@
 
 **A Markdown viewer for Mac whose whole look is one CSS file.**
 
-For people who read a lot of Markdown and want it to look exactly the way they like. It is a viewer, not an editor: ⌘E hands the file to Sublime Text.
+For people who read a lot of Markdown and want it to look exactly the way they like. It is read-only: it never changes your documents.
 
 - Change `~/.config/mdview/style.css` and every open window updates when you save
 - Open documents update when their files change
@@ -30,7 +30,6 @@ You can also drop a file on an open window, or choose **Open With** in Finder.
 | Keys | Action |
 |---|---|
 | ⌘, | Edit the stylesheet |
-| ⌘E | Edit the document |
 | ⌘F, ⌘G, ⇧⌘G | Find, next, previous |
 | ⌘=, ⌘-, ⌘0 | Zoom in, zoom out, actual size |
 
