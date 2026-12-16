@@ -15,37 +15,50 @@ function render(text, folder) {
   let front = '';
   const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/);
   if (m) { front = m[1]; text = text.slice(m[0].length); }
-  content.innerHTML = md.render(text);
+  // Built off the page, so nothing loads until its address is right.
+  const template = document.createElement('template');
+  template.innerHTML = md.render(text);
+  const page = template.content;
 
   if (front) {
     const box = document.createElement('details');
     box.className = 'front-matter';
     const label = document.createElement('summary'), pre = document.createElement('pre');
     label.textContent = 'Front matter'; pre.textContent = front;
-    box.append(label, pre); content.prepend(box);
+    box.append(label, pre); page.prepend(box);
   }
 
   // Heading ids, made the way GitHub makes them, so #links work.
   const seen = {};
-  for (const h of content.querySelectorAll('h1,h2,h3,h4,h5,h6')) {
+  for (const h of page.querySelectorAll('h1,h2,h3,h4,h5,h6')) {
     if (h.id) continue;
     const slug = h.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
     h.id = Object.hasOwn(seen, slug) ? `${slug}-${++seen[slug]}` : (seen[slug] = 0, slug);
   }
   // Wide tables scroll on their own rather than widening the page.
-  for (const t of content.querySelectorAll('table')) {
+  for (const t of page.querySelectorAll('table')) {
     const wrap = document.createElement('div');
     wrap.className = 'table-scroll'; t.replaceWith(wrap); wrap.append(t);
   }
-  // Local images are served by the app, relative to the document's folder.
-  for (const img of content.querySelectorAll('img[src]')) {
-    const src = img.getAttribute('src');
-    if (/^(https?|data):/i.test(src)) continue;
-    let path = src.replace(/^file:\/\//i, '').split(/[?#]/)[0];
-    try { path = decodeURIComponent(path); } catch {}
-    if (!path.startsWith('/')) path = folder + '/' + path;
-    img.src = 'mdview://file' + path.split('/').map(encodeURIComponent).join('/');
+  // Local images and video are served by the app, relative to the document's folder.
+  for (const el of page.querySelectorAll('[src]')) el.setAttribute('src', served(el.getAttribute('src'), folder));
+  for (const el of page.querySelectorAll('[poster]')) el.setAttribute('poster', served(el.getAttribute('poster'), folder));
+  for (const el of page.querySelectorAll('[srcset]')) {  // "a.png 1x, b.png 2x"
+    el.setAttribute('srcset', el.getAttribute('srcset').trim().split(/,\s+/).map(part => {
+      const [url, ...size] = part.trim().split(/\s+/);
+      return [served(url, folder), ...size].join(' ');
+    }).join(', '));
   }
+  content.replaceChildren(page);
+}
+
+// The address the app serves a document's image at. Web addresses stay as they are.
+function served(src, folder) {
+  if (/^(https?:|data:|\/\/)/i.test(src)) return src;
+  let path = src.replace(/^file:\/\//i, '').split(/[?#]/)[0];
+  try { path = decodeURIComponent(path); } catch {}
+  if (!path.startsWith('/')) path = folder + '/' + path;
+  return 'mdview://file' + path.split('/').map(encodeURIComponent).join('/');
 }
 
 document.addEventListener('click', e => {

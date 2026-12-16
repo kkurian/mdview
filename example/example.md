@@ -44,6 +44,11 @@ No language named, so no colors: <b>not bold</b>
 
 ![A local image](image.svg)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="image.svg">
+  <img src="image.svg" alt="The same image, offered in light and dark versions">
+</picture>
+
 Scripts inside a document are ignored, so this line should be the last thing before the footnote.
 
 <script>document.body.innerHTML = "A SCRIPT RAN"</script>
