@@ -69,7 +69,7 @@ mdview --snapshot example/example.md out.png --dark
 
 ## Why
 
-IntelliJ's Markdown preview keeps custom CSS separately for each project. I wanted to set it once.
+Because I don't need an IDE but goddamn is there a lot of markdown these days.
 
 ## License
 
