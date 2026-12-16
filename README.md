@@ -4,11 +4,13 @@
 
 For people who read a lot of Markdown and want every file to look exactly the way they like. If you want to write Markdown, use an editor: mdview never changes your documents.
 
-<img src="docs/screenshot.png" width="600" alt="An mdview window in dark mode, showing headings, links, a quotation, lists and a table">
+<img src="docs/screenshot.png" width="600" alt="An mdview window with a dark Solarized stylesheet and a fixed-width font, showing headings, links, a quotation, lists and checkboxes">
+
+*This is mdview with a customized stylesheet: Source Code Pro and dark Solarized colors. It starts out plainer, in the system font, and follows your Mac's light or dark mode.*
 
 - **One stylesheet for everything.** Save it, and every open window updates.
 - **Live documents.** When a file changes on disk, its window updates.
-- **Draws what you'd expect.** Tables, task lists, footnotes, highlighted code, local images, light and dark mode.
+- **Draws what you'd expect.** Tables, task lists, footnotes, highlighted code, and local images, including ones with separate light and dark versions.
 - **No scripts.** Scripts inside a document don't run.
 - **Works offline.** The only things it fetches are images and video that a document links to on the web.
 
